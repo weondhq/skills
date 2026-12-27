@@ -1,32 +1,39 @@
 ---
 name: weond-domains
-description: Attach custom domains, verify nameservers (ns1.weond.app and ns2.weond.app), configure automatic TLS 1.3 certificates, and set 307/308 redirects on Weond.
+description: Connect custom domains to Weond projects. Use it to add a domain or subdomain, set up DNS with Weond nameservers or manual records, verify it, set a 307 or 308 redirect, or point a domain at a preview branch.
 ---
 
-# Weond Custom Domains
+# Custom domains on Weond
 
-Use this skill when connecting a custom domain or subdomain to a Weond project.
+Weond issues the TLS certificate once the DNS records are right.
 
-## Recommended Method: Weond Nameservers
-
-Point the domain at your registrar to:
-
-- `ns1.weond.app`
-- `ns2.weond.app`
-
-Once delegated, Weond verifies ownership directly against authoritative TLD and public DNS resolvers, creates edge routing records automatically, and provisions TLS 1.3 certificates. Apex and `www` share one domain slot.
-
-## External DNS / Email Preservation
-
-If the domain hosts email (`MX` records) or custom DNS records elsewhere, keep your existing nameservers and use the manual DNS verification flow (add the `_weond.<domain>` `TXT` record and point `CNAME` / ALIAS to `edge.weond.app`).
-
-## CLI & MCP Commands
+## Add a domain
 
 ```bash
-weonc domains add example.com -p my-app
-weonc domains list -p my-app
-weonc domains verify <domain-id>
-weonc domains update <domain-id> --redirect-target www.example.com --redirect-status 308
+wec domains add example.com -p my-app
+wec domains list -p my-app
+wec domains verify <domain-id>
 ```
 
-Or use the `weond_manage_domains` MCP tool with `action: "add" | "verify" | "update" | "delete" | "list"`.
+A person then sets up DNS in one of two ways.
+
+**Weond nameservers.** Set `ns1.weond.app` and `ns2.weond.app` at the registrar. Weond then creates the records for the site.
+
+**Manual records.** Keep the current DNS provider. Add the TXT record that Weond shows for the domain, then point the name at `edge.weond.app` with a CNAME, or with ALIAS for a root domain.
+
+Before you suggest changing nameservers, ask whether the domain receives email or has other DNS records. If it does, use manual records so those keep working.
+
+## Redirects and branches
+
+```bash
+wec domains update <domain-id> --redirect-target www.example.com --redirect-status 308
+wec domains update <domain-id> --environment preview --branch staging
+```
+
+## If verification stays pending
+
+Remove conflicting `A`, `AAAA` or proxy records, wait until the old TTL has passed, and verify again.
+
+Over MCP, use `weond_manage_domains`. Ask the person before you delete a domain.
+
+Details: https://developers.weond.com/custom-domains.md

@@ -1,40 +1,48 @@
-# Weond Agent Skills
+# Weond agent skills
 
-Official Agent Skills for deploying static sites, full-stack containers, custom domains, localhost Gate previews, and browser analytics on [Weond](https://weond.com/vibecoding).
+Skills that teach AI agents to deploy and run projects on [Weond](https://weond.com). They cover deployments, backends, custom domains, local previews, analytics and the MCP server.
 
-## Install All Skills
+They work with Claude Code, Cursor, Codex, Gemini CLI, Windsurf, Antigravity, GitHub Copilot, OpenCode and other agents that read `SKILL.md` files.
+
+## Install
+
+All skills:
 
 ```bash
 npx skills add weondhq/skills
 ```
 
-## Install a Single Skill
+One skill:
 
 ```bash
 npx skills add weondhq/skills --skill weond-deploy
-npx skills add weondhq/skills --skill weond-mcp
-npx skills add weondhq/skills --skill weond-containers
-npx skills add weondhq/skills --skill weond-domains
-npx skills add weondhq/skills --skill weond-gate
-npx skills add weondhq/skills --skill weond-analytics
 ```
 
-Works with Claude Code, Cursor, Antigravity, Windsurf, Codex, Gemini CLI, GitHub Copilot, and OpenCode.
+The skills use the `wec` command line. A person installs it and signs in once:
 
-## Included Skills
+```bash
+curl -fsSL https://weond.com/cli | sh
+export PATH="$HOME/.wec/bin:$PATH"
+wec connect
+```
 
-| Skill | Purpose |
+## Skills
+
+| Skill | Use it to |
 | --- | --- |
-| `weond-deploy` | Import GitHub repositories, deploy builds, read logs, and roll back releases with `weonc` and MCP. |
-| `weond-mcp` | Configure `@weond/mcp-server` (32 tools) using your active `weonc connect` session without static tokens. |
-| `weond-containers` | Deploy full-stack apps, APIs, Dockerfiles, and background workers on gVisor-isolated Weond Engines. |
-| `weond-domains` | Attach custom domains with `ns1.weond.app` and `ns2.weond.app` nameservers, automatic TLS 1.3, and 307/308 redirects. |
-| `weond-gate` | Expose a local dev server over a temporary authenticated HTTPS preview URL with `weonc gate`. |
-| `weond-analytics` | Add `@weond/analytics` and `@weond/speed-insights` to Next.js, React, and vanilla web apps. |
+| `weond-deploy` | Create projects, deploy, read logs, set variables, change Live Config, release in steps and roll back |
+| `weond-mcp` | Connect an editor or agent to `@weond/mcp-server` |
+| `weond-containers` | Run backends, server rendered apps, Dockerfiles and background workers |
+| `weond-domains` | Add custom domains, verify DNS and set redirects |
+| `weond-gate` | Give a local server a temporary HTTPS address |
+| `weond-analytics` | Measure visits, events and Core Web Vitals |
+
+## Coming from weonc
+
+Since version 2.0 the command is called `wec`. Run `weonc update` once more: it installs `wec` and keeps you signed in. Then run `npx skills add weondhq/skills` again to replace the old skills.
 
 ## Links
 
-- Vibe Coding on Weond: https://weond.com/vibecoding
-- Documentation: https://docs.weond.com
-- CLI: https://github.com/weondhq/cli
-- MCP Server: https://github.com/weondhq/mcp
+- [Documentation](https://developers.weond.com) and [Weond for AI agents](https://developers.weond.com/ai-agents)
+- [Command reference](https://developers.weond.com/cli-reference)
+- [CLI source](https://github.com/weondhq/cli) and [MCP server source](https://github.com/weondhq/mcp)

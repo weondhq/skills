@@ -61,4 +61,17 @@ import { track } from "@weond/analytics";
 track("signup_complete");
 ```
 
-Enable Web Analytics and Speed Insights for the project inside Weond Dashboard under **Analytics -> Collection settings**.
+Property values can be text, numbers or booleans. Do not send personal data.
+
+## Turn it on and read the results
+
+```bash
+wec settings measurement -p my-app --analytics true --speed true
+wec deploy my-app --wait
+wec analytics my-app --window 7d
+wec analytics vitals -p my-app --range 7d
+```
+
+Over MCP, use `weond_get_project_analytics`.
+
+Details: https://developers.weond.com/analytics.md
