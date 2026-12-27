@@ -39,11 +39,21 @@ wec workers status -p my-worker
 
 A worker does not sleep. Finish the current job on `SIGTERM`. `wec workers disable -p my-worker --port 8080` makes it a web service again.
 
-For a task that runs on a schedule and then ends, add a cron job. Times are in UTC:
+For a task that runs on a schedule and then ends, add a cron job. Times are in UTC unless you add a time zone:
 
 ```bash
-wec crons add nightly "0 0 * * *" /api/cron -p my-api
+wec crons add nightly "0 0 * * *" /api/cron -p my-api --time-zone Europe/Berlin
 ```
+
+## Outgoing connections
+
+A backend can reach public addresses on ports 80 and 443. Open any other port for the host that needs it, such as a database:
+
+```bash
+wec firewall set-outgoing -p my-api --only-listed false --rules '[{"host": "db.example.com", "ports": [5432]}]'
+```
+
+The list replaces the one that was there before. `wec projects get` shows it.
 
 ## Plans and cost
 

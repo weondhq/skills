@@ -27,6 +27,13 @@ Create a project from a GitHub repository and link the folder to it:
 wec create --repo owner/my-app --name my-app --branch main --link
 ```
 
+Run an image that is already in a registry, without a build. It has to be built for `linux/amd64` and needs a plan with backends or credit:
+
+```bash
+wec projects from-image ghcr.io/acme/shop:1.4 --name shop
+wec image set ghcr.io/acme/shop:1.5 --project shop
+```
+
 Deploy a project that exists:
 
 ```bash
@@ -70,6 +77,18 @@ wec config items flags
 ```
 
 After `config connect`, deploy the project once so it gets the `LIVE_CONFIG` variable.
+
+Redirects, cache rules and maintenance mode also change on the live site within seconds. A list replaces the one that was there, so read it first. Maintenance mode closes the site for visitors: ask the person before you turn it on.
+
+```bash
+wec traffic get -p my-app
+wec traffic redirects -p my-app --redirects '[{"source": "/old", "destination": "/new", "status": 308, "enabled": true}]'
+wec traffic maintenance -p my-app --enabled true --message "Back at 10:00."
+```
+
+These commands need `wec` 2.1. If one is missing, run `wec update`.
+
+To show a person where a setting is in the dashboard, give them its link from https://developers.weond.com/find-a-setting.md, such as `https://weond.com/go/redirects`.
 
 ## Release and roll back
 
