@@ -92,7 +92,7 @@ To show a person where a setting is in the dashboard, give them its link from ht
 
 ## Release and roll back
 
-Rollback, staged releases and scheduled releases need Pro or Custom.
+Every plan can roll back: Free and Vibe to one of the last two production releases, Pro and Custom to any deployment that is kept. Automatic rollback, staged releases and scheduled releases need Pro or Custom.
 
 ```bash
 wec rollback -p my-app
@@ -112,12 +112,14 @@ wec deployments promote <deployment-id>
 
 | | Free | Vibe | Pro |
 | --- | --- | --- | --- |
-| Price a month | $0 | $5 | $15 |
-| Projects | 5 | 5 | 20 |
-| Custom domains | 10 | 10 | 15 |
-| Edge requests | 1M | 1.5M | 10M |
+| Price a month | $0 | $5 | $17 |
+| Projects | 100 | 100 | Unlimited |
+| Custom domains | 70 per project | 70 per project | Unlimited |
+| Edge requests | 2M | 5M | 20M |
 | Bandwidth | 100 GB | 150 GB | 1 TB |
-| Build minutes | 300 | 300 | 1,500 |
+| Build minutes | 300 | 600 | 1,500 |
+| Cron jobs | 5 | 10 | 50 |
+| Seats | 1 | 1 | 10 |
 | Backends | With credit | With credit | Unlimited |
 
 `wec usage` shows what is left. Current numbers: https://developers.weond.com/plans-quotas.md

@@ -60,7 +60,7 @@ The list replaces the one that was there before. `wec projects get` shows it.
 | Plan | Backends | Size of each |
 | --- | --- | --- |
 | Free, Vibe | Only with prepaid credit, from $10 | 1 vCPU, 2 GiB |
-| Pro | Unlimited, within its 20 projects | 1 vCPU, 2 GiB |
+| Pro | Unlimited | 1 vCPU, 2 GiB |
 | Custom | By agreement | 2 vCPU, 2 GiB |
 
 - Pro includes 250 GiB-hours of memory, 25 vCPU-hours and 40 GB of outgoing traffic a month.
