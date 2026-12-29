@@ -1,3 +1,5 @@
+<a href="https://weond.com"><img align="right" src="https://weond.com/brand/badge/runs-on-weond-dark.svg" alt="Runs on Weond"></a>
+
 # Weond agent skills
 
 Skills that teach AI agents to deploy and run projects on [Weond](https://weond.com). They cover deployments, backends, custom domains, local previews, analytics and the MCP server.
