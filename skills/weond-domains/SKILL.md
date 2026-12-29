@@ -19,7 +19,7 @@ A person then sets up DNS in one of two ways.
 
 **Weond nameservers.** Set `ns1.weond.app` and `ns2.weond.app` at the registrar. Weond then creates the records for the site.
 
-**Manual records.** Keep the current DNS provider. Add the TXT record that Weond shows for the domain, then point the name at `edge.weond.app` with a CNAME, or with ALIAS for a root domain.
+**Manual records.** Keep the current DNS provider. `wec domains add` prints the records to set. Add the TXT record, then point the name at the address that belongs to this domain, such as `example.com.cdn.weond.app`, with a CNAME, or with ALIAS for a root domain. Every domain has an address of its own, so never use the one of another domain. `wec domains list` prints the records again while the domain is not connected.
 
 Before you suggest changing nameservers, ask whether the domain receives email or has other DNS records. If it does, use manual records so those keep working.
 
