@@ -2,7 +2,7 @@
 
 # Weond agent skills
 
-Skills that teach AI agents to deploy and run projects on [Weond](https://weond.com). They cover deployments, backends, custom domains, local previews, analytics and the MCP server.
+Skills that teach AI agents to deploy and run projects on [Weond](https://weond.com). They cover the way from the first deployment to domains, releases, protection, monitoring and cost.
 
 They work with Claude Code, Cursor, Codex, Gemini CLI, Windsurf, Antigravity, GitHub Copilot, OpenCode and other agents that read `SKILL.md` files.
 
@@ -10,7 +10,7 @@ They work with Claude Code, Cursor, Codex, Gemini CLI, Windsurf, Antigravity, Gi
 
 ### In Claude Code, as a plugin
 
-The plugin holds all skills, five commands and an agent that looks for the cause of failed deployments.
+The plugin holds all skills, twelve commands and three agents.
 
 ```bash
 claude plugin marketplace add weondhq/skills
@@ -19,11 +19,26 @@ claude plugin install weond@weond
 
 | Command | What it does |
 | --- | --- |
+| `/weond:create` | Puts a Git repository online as a new project |
+| `/weond:check` | Looks for problems before a deployment |
 | `/weond:deploy` | Deploys the project and waits for the result |
 | `/weond:status` | Shows what is live, building or failed |
 | `/weond:logs` | Reads build or runtime logs and explains the errors |
 | `/weond:env` | Lists, sets and removes environment variables |
+| `/weond:domain` | Connects a domain and helps with DNS |
+| `/weond:release` | Puts a build live, schedules it or moves traffic in steps |
 | `/weond:rollback` | Puts an earlier deployment back online |
+| `/weond:gate` | Gives the app on your computer a temporary HTTPS address |
+| `/weond:security` | Reviews the firewall, headers and access |
+| `/weond:usage` | Shows what was used this month and what is left |
+
+| Agent | What it finds out |
+| --- | --- |
+| `deployment-debugger` | Why a deployment fails or an app answers with errors |
+| `migration-planner` | What has to change to move a project from another host |
+| `performance-reviewer` | Why a site is slow and what helps most |
+
+The agents read and report. They change nothing.
 
 ### In any other agent, as skills
 
@@ -45,12 +60,29 @@ The skills use the `wec` command line. Install it as described at [docs.weond.co
 
 | Skill | Use it to |
 | --- | --- |
-| `weond-deploy` | Create projects, deploy, read logs, set variables, change Live Config, release in steps and roll back |
-| `weond-mcp` | Connect an editor or agent to `@weond/mcp-server` |
+| `weond-deploy` | Create projects, deploy, read logs and roll back |
+| `weond-frameworks` | Set build command, output folder and root directory, and fix failing builds |
+| `weond-variables` | Manage environment variables and secrets |
+| `weond-releases` | Stage, schedule and split releases, protect previews |
 | `weond-containers` | Run backends, server rendered apps, Dockerfiles and background workers |
+| `weond-crons` | Run work on a schedule or later |
+| `weond-services` | Connect Supabase, Upstash, Resend, Sentry or any other database |
 | `weond-domains` | Add custom domains, verify DNS and set redirects |
-| `weond-gate` | Give a local server a temporary HTTPS address |
+| `weond-routing` | Write `weond.json`: redirects, rewrites, headers, maintenance mode |
+| `weond-browser-permissions` | Fix a camera, location or payment that works on localhost only, and empty iframes |
+| `weond-caching` | Decide what stays in the cache and refresh pages |
+| `weond-firewall` | Block, limit and check visitors, and react to attacks |
+| `weond-live-config` | Change feature flags and small settings without a deployment |
+| `weond-draft-mode` | Show unpublished content of a CMS |
+| `weond-ogimage` | Draw social preview images |
 | `weond-analytics` | Measure visits, events and Core Web Vitals |
+| `weond-monitoring` | Read traffic and errors, set up alerts and webhooks |
+| `weond-costs` | Understand usage, credit and spending limits |
+| `weond-teams` | Invite people, choose roles and move projects |
+| `weond-migrate` | Move a project from Vercel, Netlify or another host |
+| `weond-local-dev` | Run a project on your computer with `wec dev` |
+| `weond-gate` | Give a local server a temporary HTTPS address |
+| `weond-mcp` | Connect an editor or agent to `@weond/mcp-server` |
 
 ## What it runs and what it sends
 

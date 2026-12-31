@@ -62,28 +62,16 @@ wec env pull .env.local -p my-app -e development
 
 A secret never belongs in the chat. Give the person the command with `--value-stdin` to run in their own terminal: it waits for the value, which they paste and end with Enter and Ctrl+D. Do not print values. Deploy again after a change.
 
-## Change a setting without deploying
+## More than a deployment
 
-Live Config holds feature flags and small settings. A change reaches running apps within 10 seconds.
-
-```bash
-wec config create flags
-wec config connect flags --project my-app
-wec config set flags maintenance true
-wec config items flags
-```
-
-After `config connect`, deploy the project once so it gets the `LIVE_CONFIG` variable.
-
-Redirects, cache rules and maintenance mode also change on the live site within seconds. A list replaces the one that was there, so read it first. Maintenance mode closes the site for visitors: ask the person before you turn it on.
-
-```bash
-wec traffic get -p my-app
-wec traffic redirects -p my-app --redirects '[{"source": "/old", "destination": "/new", "status": 308, "enabled": true}]'
-wec traffic maintenance -p my-app --enabled true --message "Back at 10:00."
-```
-
-These commands need `wec` 2.1. If one is missing, run `wec update`.
+| Task | Skill |
+| --- | --- |
+| Secrets, variables for builds, a leaked key | `weond-variables` |
+| Staged, canary and scheduled releases | `weond-releases` |
+| Feature flags without a deployment | `weond-live-config` |
+| Redirects, headers, maintenance mode | `weond-routing` |
+| Build settings and builds that fail | `weond-frameworks` |
+| Moving from another host | `weond-migrate` |
 
 To show a person where a setting is in the dashboard, give them its link from https://docs.weond.com/find-a-setting.md, such as `https://weond.com/go/redirects`.
 
