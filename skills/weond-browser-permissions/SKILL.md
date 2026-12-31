@@ -10,7 +10,7 @@ Weond sends a `Permissions-Policy` header with every site. It switches off featu
 ## Confirm it
 
 - The browser refuses without asking. The code gets `NotAllowedError` or `SecurityError`, and the console says `Permissions policy violation`.
-- `curl -sI https://example.com | grep -i permissions-policy` shows the feature as `camera=()`.
+- In the network view of the browser, the answer for the page has a `Permissions-Policy` header with the feature as `camera=()`.
 
 If the browser does ask and the visitor said no, the header is not the cause.
 

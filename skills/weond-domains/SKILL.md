@@ -25,14 +25,11 @@ Before you suggest changing nameservers, ask whether the domain receives email o
 
 ## Every subdomain, or your own certificate
 
-`*.example.com` sends every subdomain to one project. With the Weond nameservers the certificate is issued for you. With manual records the person uploads a wildcard certificate:
+`*.example.com` sends every subdomain to one project. With the Weond nameservers the certificate is issued for you. With manual records the person uploads a wildcard certificate in the dashboard:
 
 ```bash
 wec domains add "*.example.com" -p my-app
-wec certificates set <domain-id> --certificate @fullchain.pem --private-key @privkey.pem
 ```
-
-Never print the private key.
 
 ## Redirects and branches
 

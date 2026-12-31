@@ -1,6 +1,6 @@
 ---
 name: weond-variables
-description: Find out why an app on Weond does not see an environment variable, and manage variables and secrets with wec env. Use it to set, import, pull or restore variables, to give a build a secret such as a private npm token, and to replace a leaked key.
+description: Find out why an app on Weond does not see an environment variable, and manage variables and secrets with wec env. Use it to set, import, pull or restore variables, to give a build a secret such as the token of a private registry, and to replace a leaked key.
 ---
 
 # Environment variables on Weond
@@ -10,8 +10,7 @@ A project has three environments: production, preview and development. A change 
 ```bash
 wec env list -p my-app -e production
 wec env set API_URL https://api.example.com -p my-app -e production
-wec env rm OLD_FLAG -p my-app -e production
-wec env pull .env.local -p my-app -e development
+wec env pull -p my-app -e development
 ```
 
 ## Secrets
@@ -23,7 +22,7 @@ wec env pull .env.local -p my-app -e development
 wec env set STRIPE_KEY --value-stdin -p my-app -e production
 ```
 
-- `wec env pull` downloads development values only. Check that `.env.local` is in `.gitignore`.
+- `wec env pull` downloads development values only. Check that Git ignores the file it writes. The person removes variables in the dashboard.
 
 ## Which value reaches what
 
@@ -31,9 +30,9 @@ wec env set STRIPE_KEY --value-stdin -p my-app -e production
 - Every other value reaches a backend when it starts, not the build. If a build needs one, such as a token for a private registry, allow it by name:
 
 ```bash
-wec env use-in-builds NPM_TOKEN -p my-app
+wec env use-in-builds REGISTRY_LOGIN -p my-app
 wec env build-keys -p my-app
-wec env not-in-builds NPM_TOKEN -p my-app
+wec env not-in-builds REGISTRY_LOGIN -p my-app
 ```
 
 - `PORT` and `HOST` are set by Weond. Names that start with `WEOND_`, `BUILD_RUNNER_`, `LD_` or `DYLD_` are reserved.

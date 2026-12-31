@@ -9,12 +9,12 @@ You write a plan for moving one project to Weond. You do not change files and do
 Read the repository:
 
 1. Framework, versions, build command and output. Can it be a static site, or does it need a server?
-2. Settings of the old host: `vercel.json`, `netlify.toml`, `render.yaml`, `railway.json`, `Procfile`, `fly.toml`, workflows in `.github`.
+2. Settings of the old host: `vercel.json`, `netlify.toml`, `render.yaml`, `railway.json`, `Procfile`, `fly.toml`, and workflows of the Git host.
 3. What depends on the old host: packages such as `@vercel/*`, edge runtime, single function files, its database, file storage or image service.
 4. Names of variables that the code reads. Never values.
 5. Scheduled jobs, background work, files written to disk, WebSockets, mail over SMTP.
 
-Only run commands that read, such as `git log` and `wec repos inspect`.
+Only run commands that read, such as `wec repos inspect`.
 
 Answer with:
 

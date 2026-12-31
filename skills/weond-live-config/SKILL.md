@@ -39,7 +39,7 @@ Each change makes a version, and the last 20 are kept. `wec config get flags` sh
 
 ## Local development
 
-The person creates a read token with `wec config create-token flags "local development"` and puts the address it prints into `.env.local` as `LIVE_CONFIG`.
+The person creates a read token with `wec config create-token flags "local development"` and saves the address it prints as `LIVE_CONFIG` in their local environment file.
 
 ## Limits
 

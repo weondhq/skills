@@ -1,6 +1,6 @@
 ---
 description: Read the build or runtime logs of a Weond project and explain the errors
-argument-hint: "[project] [build|runtime]"
+argument-hint: "[project] [build or runtime]"
 ---
 
 Read the logs of a Weond project. Change nothing. Arguments: $ARGUMENTS

@@ -38,6 +38,6 @@ wec settings images -p my-app --enabled true --quality 80 --allowed-origins http
 ## Visitors see an old version
 
 1. `wec deployments list -p my-app`: is the new deployment live, or is it staged?
-2. Look at the headers with `curl -sI https://example.com/path`. `Cache-Control` shows whether the browser may keep it.
+2. In the network view of the browser, look at the headers of the file. `Cache-Control` shows whether the browser may keep it.
 3. If a rule keeps the path too long, change it. If the file has a fixed name, give it a new one.
 4. If nothing is cached at all, check the firewall. While rate limits, blocked countries or own rules are on, every request goes to the origin.

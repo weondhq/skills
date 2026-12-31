@@ -11,13 +11,13 @@ Each backend runs in its own Weond Sandbox container (`linux/amd64`), without ro
 
 ## What the app has to do
 
-1. **Listen on `0.0.0.0:$PORT`.** `PORT` is 8080 by default. A server bound to `127.0.0.1` cannot be reached.
+1. **Listen on `0.0.0.0` and the port from the variable `PORT`,** which is 8080 by default. A server bound to `127.0.0.1` cannot be reached.
 2. **Answer a health check.** Traffic moves to a new release after the health check answers.
 3. **Keep data somewhere else.** The disk is cleared on every deployment and after sleep. Use a database or an object store.
 
 ```bash
 wec settings set -p my-api --port 8080 --healthcheck-path /healthz
-wec settings set -p my-api --release-command "npm run migrate"
+wec settings set -p my-api --release-command "<migration command>"
 wec deploy my-api --wait
 wec logs my-api --runtime --follow
 ```
@@ -33,7 +33,7 @@ A backend stops after 5 minutes without requests, and the next request starts it
 For bots, queue consumers and other processes without a port:
 
 ```bash
-wec workers enable -p my-worker --start-command "node worker.js"
+wec workers enable -p my-worker --start-command "<start command of the worker>"
 wec workers status -p my-worker
 ```
 

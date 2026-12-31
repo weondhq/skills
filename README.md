@@ -20,7 +20,7 @@ The plugin holds twenty skills, eleven commands and three agents.
 | `/weond:deploy` | Deploys the project and waits for the result |
 | `/weond:status` | Shows what is live, building or failed |
 | `/weond:logs` | Reads build or runtime logs and explains the errors |
-| `/weond:env` | Lists, sets and removes environment variables |
+| `/weond:env` | Lists, sets and pulls environment variables |
 | `/weond:domain` | Connects a domain and helps with DNS |
 | `/weond:release` | Puts a build live, schedules it or moves traffic in steps |
 | `/weond:rollback` | Puts an earlier deployment back online |

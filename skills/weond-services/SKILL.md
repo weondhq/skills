@@ -43,6 +43,6 @@ The list replaces the one that was there.
 
 3. Choose a region in the EU for the database, because backends run there. Every query crosses the distance.
 4. Use a pooled connection. A backend that wakes up opens its connections again.
-5. Run migrations in the release command, so they finish before traffic moves: `wec settings set -p my-app --release-command "npm run migrate"`.
+5. Run migrations in the release command of the project, so they finish before traffic moves. See `weond-containers`.
 
 A static site has no server, so it can only use a service that is made for browsers, such as Supabase with row level security.

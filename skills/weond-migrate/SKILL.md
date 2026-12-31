@@ -11,7 +11,7 @@ Keep the old host running until the new site is checked. Nothing here needs down
 
 Look for these in the repository and tell the person before you start:
 
-- **Edge Runtime:** remove `export const runtime = 'edge'`. Server code runs as a normal process in a container.
+- **Edge Runtime:** remove the setting that turns it on. Server code runs as a normal process in a container.
 - **Functions of the old host:** Weond has no function runtime. A server framework runs as it is. Single function files need a small server around them.
 - **Storage of the old host:** there is no database and no file storage on Weond. Keep the database where it is, or use Supabase, Neon or Upstash, and an S3 compatible store for files.
 - **Files on the disk:** a backend loses them with every deployment and after sleep.
@@ -31,7 +31,7 @@ A server needs a start command that listens on `0.0.0.0` and the given port, a l
 
 ## 3. Move the rest
 
-- **Variables:** the person exports them from the old host and pastes them under Variables in the dashboard with "Paste .env". Do not read the values into the chat.
+- **Variables:** the person exports them from the old host and pastes them under Variables in the dashboard, where a whole file can be pasted at once. Do not read the values into the chat.
 - **Packages of the old host,** such as `@vercel/analytics` or `@vercel/og`: remove them, or keep those that also run on a normal server.
 - **Cron jobs:** `wec crons list -p shop` and add what is missing.
 

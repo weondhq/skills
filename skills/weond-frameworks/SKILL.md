@@ -27,7 +27,7 @@ Static sites are free on every plan. Backends start with Pro, or run on prepaid 
 
 ```bash
 wec settings get -p my-app
-wec settings build -p my-app --root-dir apps/web --build-command "npm run build" --output-dir dist
+wec settings build -p my-app --root-dir apps/web --build-command "<build command>" --output-dir dist
 wec settings set -p my-app --port 8080 --healthcheck-path /healthz
 ```
 
@@ -38,8 +38,8 @@ wec settings set -p my-app --port 8080 --healthcheck-path /healthz
 ## The build fails
 
 1. `wec logs <project>` and read from the first error, not the last line.
-2. Compare the runtime version in the log with the one that the project expects, for example in `engines` or `.python-version`.
-3. A file is missing on Weond but exists locally: letter case in the import, or the file is in `.gitignore`.
+2. Compare the runtime version in the log with the one that the project expects.
+3. A file is missing on Weond but exists locally: letter case in the import, or Git ignores the file.
 4. A variable is missing: the log lists the names that the code reads and the project does not define. Only public names and those allowed with `wec env use-in-builds` exist during the build.
 5. An old cached step: `wec deployments redeploy <deployment-id> --no-cache`.
 

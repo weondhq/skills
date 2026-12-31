@@ -1,5 +1,4 @@
 {
-  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "weond",
   "description": "The Weond plugin for Claude Code",
   "owner": { "name": "Weond", "email": "support@weond.com" },
