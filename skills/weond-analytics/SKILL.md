@@ -72,6 +72,4 @@ wec analytics my-app --window 7d
 wec analytics vitals -p my-app --range 7d
 ```
 
-Over MCP, use `weond_get_project_analytics`.
-
 Details: https://docs.weond.com/analytics.md

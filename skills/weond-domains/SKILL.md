@@ -45,6 +45,6 @@ wec domains update <domain-id> --environment preview --branch staging
 
 Remove conflicting `A`, `AAAA` or proxy records, wait until the old TTL has passed, and verify again.
 
-Over MCP, use `weond_manage_domains`. Ask the person before you delete a domain.
+Ask the person before you delete a domain.
 
 Details: https://docs.weond.com/custom-domains.md

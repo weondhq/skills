@@ -82,7 +82,6 @@ The skills use the `wec` command line. Install it as described at [docs.weond.co
 | `weond-migrate` | Move a project from Vercel, Netlify or another host |
 | `weond-local-dev` | Run a project on your computer with `wec dev` |
 | `weond-gate` | Give a local server a temporary HTTPS address |
-| `weond-mcp` | Connect an editor or agent to `@weond/mcp-server` |
 
 ## Examples
 
@@ -121,4 +120,4 @@ Since version 2.0 the command is called `wec`. Run `weonc update` once more: it 
 - [Documentation](https://docs.weond.com) and [Weond for AI agents](https://docs.weond.com/ai-agents)
 - [Command reference](https://docs.weond.com/cli-reference)
 - [License](LICENSE): MIT
-- [CLI source](https://github.com/weondhq/cli) and [MCP server source](https://github.com/weondhq/mcp)
+- [CLI source](https://github.com/weondhq/cli)

@@ -22,8 +22,6 @@ wec gate usage
 wec gate close <gate-id>
 ```
 
-Over MCP, `weond_list_gates`, `weond_get_gate_usage` and `weond_close_gate` do the same. Opening a gate needs the command line, because the server runs on this computer.
-
 ## Limits
 
 | Limit | Value |
