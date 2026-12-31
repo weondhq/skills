@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "weond",
   "displayName": "Weond",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Deploy websites, backends and workers to Weond, read their logs, set variables, connect domains and roll back.",
   "author": { "name": "Weond", "email": "support@weond.com", "url": "https://weond.com" },
   "homepage": "https://weond.com",

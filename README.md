@@ -84,11 +84,33 @@ The skills use the `wec` command line. Install it as described at [docs.weond.co
 | `weond-gate` | Give a local server a temporary HTTPS address |
 | `weond-mcp` | Connect an editor or agent to `@weond/mcp-server` |
 
+## Examples
+
+Ask in your own words. The agent picks the skill.
+
+- "Put this repository online on Weond and tell me the address." It checks the build settings, says what it will create and waits for your yes.
+- "The last deployment of my-app failed. Find out why." It reads the build log, compares it with the code and names the cause and the smallest fix.
+- "The camera works on localhost but not on our Weond site." It recognizes the browser permission and shows the lines for `weond.json`.
+- "We want to move our Next.js shop from Vercel to Weond. What do we have to change?" It reads the repository and writes a plan in order. Nothing is changed.
+- "Connect shop.example.com to my-app without breaking our email." It shows the DNS records that you have to add and checks them afterwards.
+
+## If something does not work
+
+| Sign | What to do |
+| --- | --- |
+| `wec: command not found` | Install it as described at [docs.weond.com/cli](https://docs.weond.com/cli) and open a new terminal |
+| "Sign in needed", exit code 3 | Run `wec connect` and approve it in the browser |
+| The agent answers without using Weond | Name Weond in your question, or start with a command such as `/weond:check` |
+| A command or option is unknown | Run `wec update` |
+| The agent sees another workspace | Run `wec workspaces list`, then `wec workspaces use <name>` |
+
+Questions go to support@weond.com, security problems to security@weond.com.
+
 ## What it runs and what it sends
 
 The plugin contains only text for the agent. It has no hooks, no background process and no program of its own. The agent runs the `wec` command line that you installed, in your session, and `wec` talks to `api.weond.com`. Commands that delete, replace or publish something ask you first. Environment variables are listed by name, and their values are not printed.
 
-What Weond does with your data stands in the [privacy policy](https://weond.com/privacy). Write to support@weond.com if something does not work.
+What Weond does with your data stands in the [privacy policy](https://weond.com/privacy).
 
 ## Coming from weonc
 
