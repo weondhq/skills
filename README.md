@@ -8,6 +8,25 @@ They work with Claude Code, Cursor, Codex, Gemini CLI, Windsurf, Antigravity, Gi
 
 ## Install
 
+### In Claude Code, as a plugin
+
+The plugin holds all skills, five commands and an agent that looks for the cause of failed deployments.
+
+```bash
+claude plugin marketplace add weondhq/skills
+claude plugin install weond@weond
+```
+
+| Command | What it does |
+| --- | --- |
+| `/weond:deploy` | Deploys the project and waits for the result |
+| `/weond:status` | Shows what is live, building or failed |
+| `/weond:logs` | Reads build or runtime logs and explains the errors |
+| `/weond:env` | Lists, sets and removes environment variables |
+| `/weond:rollback` | Puts an earlier deployment back online |
+
+### In any other agent, as skills
+
 All skills:
 
 ```bash
@@ -39,12 +58,19 @@ wec connect
 | `weond-gate` | Give a local server a temporary HTTPS address |
 | `weond-analytics` | Measure visits, events and Core Web Vitals |
 
+## What it runs and what it sends
+
+The plugin contains only text for the agent. It has no hooks, no background process and no program of its own. The agent runs the `wec` command line that you installed, in your session, and `wec` talks to `api.weond.com`. Commands that delete, replace or publish something ask you first. Environment variables are listed by name, and their values are not printed.
+
+What Weond does with your data stands in the [privacy policy](https://weond.com/privacy). Write to support@weond.com if something does not work.
+
 ## Coming from weonc
 
 Since version 2.0 the command is called `wec`. Run `weonc update` once more: it installs `wec` and keeps you signed in. Then run `npx skills add weondhq/skills` again to replace the old skills.
 
 ## Links
 
-- [Documentation](https://developers.weond.com) and [Weond for AI agents](https://developers.weond.com/ai-agents)
-- [Command reference](https://developers.weond.com/cli-reference)
+- [Documentation](https://docs.weond.com) and [Weond for AI agents](https://docs.weond.com/ai-agents)
+- [Command reference](https://docs.weond.com/cli-reference)
+- [License](LICENSE): MIT
 - [CLI source](https://github.com/weondhq/cli) and [MCP server source](https://github.com/weondhq/mcp)

@@ -41,4 +41,4 @@ Over MCP, `weond_list_gates`, `weond_get_gate_usage` and `weond_close_gate` do t
 - Browser visitors see a warning page first. Webhooks and API calls pass straight through.
 - The account needs a verified email address.
 
-Details: https://developers.weond.com/gate.md
+Details: https://docs.weond.com/gate.md

@@ -9,10 +9,7 @@ Use this skill to deploy an app to Weond, find out why a build or a running app 
 
 ## Before you start
 
-1. Check for the command line with `wec --version`. If it is missing, install it:
-   - macOS and Linux: `curl -fsSL https://weond.com/cli | sh`, then `export PATH="$HOME/.wec/bin:$PATH"`
-   - Windows PowerShell: `irm https://weond.com/cli.ps1 | iex`
-   - If only the old `weonc` is there, run `weonc update`. It installs `wec` and keeps the session.
+1. Check for the command line with `wec --version`. If it is missing, ask the person to install it. https://docs.weond.com/cli has the command for macOS, Linux and Windows. If only the old `weonc` is there, `weonc update` installs `wec` and keeps the session.
 2. Run `wec whoami`. Exit code 3 means that a person has to run `wec connect` and approve it in the browser. In CI, set `WEOND_TOKEN` to an access token.
 
 `wec commands --json` lists every command with its options and says whether it reads, changes or deletes. Add `--json` to a command to get its answer as JSON.
@@ -88,7 +85,7 @@ wec traffic maintenance -p my-app --enabled true --message "Back at 10:00."
 
 These commands need `wec` 2.1. If one is missing, run `wec update`.
 
-To show a person where a setting is in the dashboard, give them its link from https://developers.weond.com/find-a-setting.md, such as `https://weond.com/go/redirects`.
+To show a person where a setting is in the dashboard, give them its link from https://docs.weond.com/find-a-setting.md, such as `https://weond.com/go/redirects`.
 
 ## Release and roll back
 
@@ -122,4 +119,4 @@ wec deployments promote <deployment-id>
 | Seats | 1 | 1 | 10 |
 | Backends | With credit | With credit | Unlimited |
 
-`wec usage` shows what is left. Current numbers: https://developers.weond.com/plans-quotas.md
+`wec usage` shows what is left. Current numbers: https://docs.weond.com/plans-quotas.md

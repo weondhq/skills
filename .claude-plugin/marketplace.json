@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "weond",
+  "description": "The Weond plugin for Claude Code",
+  "owner": { "name": "Weond", "email": "support@weond.com" },
+  "plugins": [
+    { "name": "weond", "source": "./", "description": "Deploy websites, backends and workers to Weond, read their logs, set variables, connect domains and roll back." }
+  ]
+}

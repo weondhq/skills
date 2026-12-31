@@ -47,4 +47,4 @@ Remove conflicting `A`, `AAAA` or proxy records, wait until the old TTL has pass
 
 Over MCP, use `weond_manage_domains`. Ask the person before you delete a domain.
 
-Details: https://developers.weond.com/custom-domains.md
+Details: https://docs.weond.com/custom-domains.md

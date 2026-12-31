@@ -68,4 +68,4 @@ The list replaces the one that was there before. `wec projects get` shows it.
 - Memory of a web backend is counted only while it handles requests. An open WebSocket or stream counts as a request.
 - A background worker is counted the whole time it runs, about 1,460 GiB-hours a month. On Pro that takes about $16 of credit a month for one worker. Tell the person before you turn one on.
 
-Details: https://developers.weond.com/containers.md and https://developers.weond.com/background-engines.md
+Details: https://docs.weond.com/containers.md and https://docs.weond.com/background-engines.md
