@@ -39,13 +39,7 @@ One skill:
 npx skills add weondhq/skills --skill weond-deploy
 ```
 
-The skills use the `wec` command line. A person installs it and signs in once:
-
-```bash
-curl -fsSL https://weond.com/cli | sh
-export PATH="$HOME/.wec/bin:$PATH"
-wec connect
-```
+The skills use the `wec` command line. Install it as described at [docs.weond.com/cli](https://docs.weond.com/cli) and sign in once with `wec connect`.
 
 ## Skills
 
