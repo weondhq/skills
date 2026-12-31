@@ -48,5 +48,3 @@ wec settings set -p my-app --port 8080 --healthcheck-path /healthz
 - The output folder is wrong. `wec deployments files <deployment-id>` lists what was built.
 - The app was built with another base path.
 - Without a `404.html`, every path serves `index.html`, as single page apps need. With one, unknown paths show it.
-
-Details: https://docs.weond.com/frameworks.md

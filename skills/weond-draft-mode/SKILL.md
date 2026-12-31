@@ -36,4 +36,4 @@ The link sets a signed cookie for this project and host. `/__weond_draft/disable
 
 `wec drafts disable -p my-app` turns it off for everybody. Ask first.
 
-The address formats for Sanity and other tools: https://docs.weond.com/draft-mode.md
+The Draft Mode settings of the project in the dashboard show the address that belongs into the CMS.

@@ -1,75 +1,40 @@
 ---
 name: weond-analytics
-description: Add first-party Web Analytics (@weond/analytics) and Real-User Speed Insights (@weond/speed-insights) to Next.js, React, and vanilla web apps deployed on Weond.
+description: Read and explain the visits, events, funnels and Core Web Vitals (LCP, INP, CLS, FCP, TTFB) of a project on Weond, and turn measuring on or off.
 ---
 
-# Weond Web Analytics & Speed Insights
+# Web analytics and loading speed on Weond
 
-Use this skill when adding privacy-focused visitor analytics, custom event tracking, or Core Web Vitals (LCP, INP, CLS, FCP, TTFB) monitoring to a Weond project.
-
-## Install Packages
+## Read the numbers
 
 ```bash
-npm i @weond/analytics @weond/speed-insights
+wec analytics my-app --window 7d
+wec analytics vitals -p my-app --range 7d
+wec analytics live -p my-app
+wec analytics bots -p my-app --range 7d
+wec analytics funnel -p my-app --steps '[{"type": "pageview", "value": "/pricing"}, {"type": "pageview", "value": "/signup"}]' --range 7d
 ```
 
-## Next.js (App Router)
+- Requests, bandwidth, latency and errors are there for every project. Visits and loading speed need measuring in the pages, see below.
+- LCP, INP, CLS, FCP and TTFB are values at the 75th percentile: three of four visits were at least this good.
 
-Render both components in `app/layout.tsx`:
+| Value | Good | Poor |
+| --- | --- | --- |
+| LCP | up to 2.5 s | above 4 s |
+| INP | up to 200 ms | above 500 ms |
+| CLS | up to 0.1 | above 0.25 |
 
-```tsx
-import { Analytics } from "@weond/analytics/next";
-import { SpeedInsights } from "@weond/speed-insights/next";
+- Few visits make the values jump. Say how many there were before you draw a conclusion.
+- Compare the same number of days, and look at weekdays and weekends apart.
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="en">
-      <body>
-        {children}
-        <Analytics />
-        <SpeedInsights />
-      </body>
-    </html>
-  );
-}
-```
-
-## React (Vite / SPA)
-
-```tsx
-import { Analytics } from "@weond/analytics/react";
-import { SpeedInsights } from "@weond/speed-insights/react";
-```
-
-## Vanilla / Other Frameworks
-
-```ts
-import { inject } from "@weond/analytics";
-import { injectSpeedInsights } from "@weond/speed-insights";
-
-inject();
-injectSpeedInsights();
-```
-
-## Custom Events
-
-Track non-PII product milestones:
-
-```ts
-import { track } from "@weond/analytics";
-
-track("signup_complete");
-```
-
-Property values can be text, numbers or booleans. Do not send personal data.
-
-## Turn it on and read the results
+## Turn measuring on
 
 ```bash
 wec settings measurement -p my-app --analytics true --speed true
-wec deploy my-app --wait
-wec analytics my-app --window 7d
-wec analytics vitals -p my-app --range 7d
 ```
 
-Details: https://docs.weond.com/analytics.md
+The pages also have to load the measuring script. The analytics setup page of the project in the dashboard shows the person how to add it to their framework. It takes effect with the next deployment.
+
+## Privacy
+
+No cookies are used. A visitor is a random id in the browser that belongs to one project and changes after 90 days. Events must not contain personal data, such as names or email addresses. In many countries the operator of the site has to tell visitors about the measuring or ask for their consent, so mention that when you turn it on.

@@ -41,7 +41,6 @@ Add this to `weond.json` in the root of the project and deploy again:
 - The value replaces the whole line. Everything you leave out is no longer switched off on the site's own pages, so add the others as `usb=()` if they should stay off.
 - `camera=(self "https://meet.example.com")` also allows it for a page of that site in an iframe, which needs `allow="camera"` too.
 - A backend can send the header itself. Weond then leaves it as it is, unless `weond.json` sets it.
-- Addresses of `wec gate` always send the complete line.
 
 ## The site stays empty in an iframe
 
@@ -53,5 +52,3 @@ Sites are also sent with `X-Frame-Options: DENY`. Set one of these for the paths
 | Certain other sites | `Content-Security-Policy` | `frame-ancestors 'self' https://partner.example` |
 
 Allow only the sites that need it.
-
-Details: https://docs.weond.com/routing-config.md

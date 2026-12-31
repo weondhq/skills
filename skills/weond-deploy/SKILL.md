@@ -9,8 +9,8 @@ Use this skill to deploy an app to Weond, find out why a build or a running app 
 
 ## Before you start
 
-1. Check for the command line with `wec --version`. If it is missing, ask the person to install it. https://docs.weond.com/cli has the command for macOS, Linux and Windows. If only the old `weonc` is there, `weonc update` installs `wec` and keeps the session.
-2. Run `wec whoami`. Exit code 3 means that a person has to run `wec connect` and approve it in the browser. In CI, set `WEOND_TOKEN` to an access token.
+1. Run `wec --version`. This skill works with the `wec` command line that the person installed. If it is missing, say so and stop. Do not install it yourself.
+2. Run `wec whoami`. Exit code 3 means that the person has to run `wec connect` and approve it in the browser.
 
 `wec commands --json` lists every command with its options and says whether it reads, changes or deletes. Add `--json` to a command to get its answer as JSON.
 
@@ -73,8 +73,6 @@ A secret never belongs in the chat. Give the person the command with `--value-st
 | Build settings and builds that fail | `weond-frameworks` |
 | Moving from another host | `weond-migrate` |
 
-To show a person where a setting is in the dashboard, give them its link from https://docs.weond.com/find-a-setting.md, such as `https://weond.com/go/redirects`.
-
 ## Release and roll back
 
 Every plan can roll back: Free and Vibe to one of the last two production releases, Pro and Custom to any deployment that is kept. Automatic rollback, staged releases and scheduled releases need Pro or Custom.
@@ -107,4 +105,4 @@ wec deployments promote <deployment-id>
 | Seats | 1 | 1 | 10 |
 | Backends | With credit | With credit | Unlimited |
 
-`wec usage` shows what is left. Current numbers: https://docs.weond.com/plans-quotas.md
+`wec usage` shows what is left, and `wec billing plans` prints the current plans.

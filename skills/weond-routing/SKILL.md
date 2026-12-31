@@ -32,5 +32,3 @@ wec traffic maintenance -p my-app --enabled true --message "Back at 10:00."
 These run before the rules of `weond.json`, count within seconds and are not changed by a rollback. A list replaces the one that was there: read it first and send all entries. Maintenance mode answers visitors with status 503 and pauses cron jobs, so ask the person before you turn it on.
 
 Use `weond.json` for rules that belong to the code, and the live settings for quick or temporary changes.
-
-Details: https://docs.weond.com/routing-config.md

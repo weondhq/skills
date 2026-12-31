@@ -67,5 +67,3 @@ The list replaces the one that was there before. `wec projects get` shows it.
 - Above that, credit pays $0.013 per GiB-hour, $0.10 per vCPU-hour and $0.08 per GB.
 - Memory of a web backend is counted only while it handles requests. An open WebSocket or stream counts as a request.
 - A background worker is counted the whole time it runs, about 1,460 GiB-hours a month. On Pro that takes about $16 of credit a month for one worker. Tell the person before you turn one on.
-
-Details: https://docs.weond.com/containers.md and https://docs.weond.com/background-engines.md

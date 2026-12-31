@@ -29,8 +29,6 @@ wec cache clear -p my-app --secret - --path /pricing
 wec cache clear -p my-app --secret - --tag products
 ```
 
-A CMS can do the same over HTTP: https://docs.weond.com/caching-images.md
-
 ## Images
 
 ```bash

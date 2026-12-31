@@ -16,7 +16,7 @@ Weond does not run databases. It connects services of other companies and writes
 | Resend | `RESEND_API_KEY`, `RESEND_FROM_EMAIL` |
 | Sentry | `SENTRY_DSN` |
 
-The person connects the account once at https://weond.com/go/plugins. Then:
+The person connects the account once under Marketplace in the dashboard. Then:
 
 ```bash
 wec plugins list -p my-app
@@ -43,8 +43,6 @@ The list replaces the one that was there.
 
 3. Choose a region in the EU for the database, because backends run there. Every query crosses the distance.
 4. Use a pooled connection. A backend that wakes up opens its connections again.
-5. Run migrations in the release command, so they finish before traffic moves: `wec settings set -p my-app --release-command "npx prisma migrate deploy"`.
+5. Run migrations in the release command, so they finish before traffic moves: `wec settings set -p my-app --release-command "npm run migrate"`.
 
 A static site has no server, so it can only use a service that is made for browsers, such as Supabase with row level security.
-
-Details: https://docs.weond.com/plugins.md

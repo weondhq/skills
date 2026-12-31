@@ -26,7 +26,7 @@ wec billing plans
 | Backend memory | $0.013 per GiB-hour, only while requests are served |
 | Backend CPU | $0.10 per vCPU-hour, while active |
 
-Read https://docs.weond.com/pay-as-you-go.md before you name a price, because this table can be older than the site.
+`wec billing plans` prints the current plans and rates. Run it before you name a price, because this table can be older.
 
 ## Estimates
 

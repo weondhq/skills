@@ -62,5 +62,3 @@ Protection by password or membership needs Pro or Custom.
 `wec hooks create cms --branch main -p my-app` prints an address that builds the branch when it is called. It is shown once, so the person saves it in their CMS.
 
 Ask the person before you promote, schedule, start or stop a canary release or roll back. Visitors see each of these.
-
-Details: https://docs.weond.com/release-controls.md

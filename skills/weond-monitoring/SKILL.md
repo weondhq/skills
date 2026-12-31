@@ -1,6 +1,6 @@
 ---
 name: weond-monitoring
-description: Watch a Weond project and hear about problems. Use it to read traffic, errors, latency and uptime, set up alerts by email, Slack, Discord, Telegram or webhook, send webhooks on deployments, and forward logs to another service.
+description: Watch a Weond project and hear about problems. Use it to read traffic, errors, latency and uptime, to search runtime logs, and to set up alerts by email for failed deployments, server errors, slow answers or failed cron jobs.
 ---
 
 # Monitoring on Weond
@@ -34,23 +34,12 @@ wec alerts test <rule-id>
 | `p95_latency_ms` | Answers get slow |
 | `healthcheck_failures`, `runtime_error_logs` | A backend is not well |
 
-Channels are `email`, `slack`, `discord`, `telegram` and `webhook`. The address of a Slack, Discord or Telegram channel is a secret: the person runs that command in their own terminal. Always send a test.
+An alert by email goes to the address that the person names. Chat channels are set up in the dashboard. Always send a test.
 
 A good start for a live project: `deploy_failed`, `5xx_rate` and `cron_failed`.
 
-## Webhooks for your own server
+## What to do when an alert arrives
 
-```bash
-wec webhooks events
-wec webhooks create https://example.com/weond --events deployment.failed,domain.verified
-wec webhooks deliveries
-wec webhooks retry <delivery-id>
-```
-
-The signing secret is shown once. Answer with a 2xx status within 10 seconds and skip an `id` that was handled before, because a delivery is repeated up to five times. How to check the signature: https://docs.weond.com/webhooks.md
-
-## Forward logs (Custom)
-
-`wec drains create --name logs --url https://logs.example.com/weond --format ndjson --sources runtime,edge`, then `wec drains test <drain-id>`.
-
-Details: https://docs.weond.com/logs-drains.md
+1. `wec deployments list -p my-app`: did something go live shortly before?
+2. `wec logs my-app --runtime --since <time>`: the first error is usually the cause, the rest follows from it.
+3. If a release caused it, a rollback is faster than a fix. Ask the person first, see `weond-releases`.

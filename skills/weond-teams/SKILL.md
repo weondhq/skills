@@ -45,6 +45,4 @@ Deployments, domains, variables, cron jobs and analytics go with it, and the sit
 2. `wec tokens list`: are there tokens that nobody uses?
 3. `wec security policy` shows whether two factor authentication is required, on Custom also `wec security audit-log --limit 50`.
 
-Report what you found and let the person decide. Single sign-on, SCIM and address allowlists belong to Custom: https://docs.weond.com/enterprise-security.md
-
-Details: https://docs.weond.com/teams-security.md
+Report what you found and let the person decide. Single sign-on, SCIM and address allowlists belong to Custom.

@@ -31,13 +31,13 @@ A server needs a start command that listens on `0.0.0.0` and the given port, a l
 
 ## 3. Move the rest
 
-- **Variables:** the person exports them from the old host and pastes them at https://weond.com/go/environment-variables with "Paste .env". Do not read the values into the chat.
-- **Packages:** `@vercel/analytics` becomes `@weond/analytics`, `@vercel/speed-insights` becomes `@weond/speed-insights`, `@vercel/og` becomes `@weond/ogimage`.
+- **Variables:** the person exports them from the old host and pastes them under Variables in the dashboard with "Paste .env". Do not read the values into the chat.
+- **Packages of the old host,** such as `@vercel/analytics` or `@vercel/og`: remove them, or keep those that also run on a normal server.
 - **Cron jobs:** `wec crons list -p shop` and add what is missing.
 
 ## 4. Check on the weond.app address
 
-Open pages, API routes, sign-in and webhooks on `https://<slug>.weond.app`. Sign-in providers and webhook senders need the new address in their settings.
+Open pages, API routes, sign-in and webhooks on `https://<slug>.weond.app`. Sign-in providers and services that call the app need the new address in their settings.
 
 ## 5. Switch the domain
 
@@ -45,5 +45,3 @@ Open pages, API routes, sign-in and webhooks on `https://<slug>.weond.app`. Sign
 2. `wec domains add example.com -p shop` and set the records that it prints. See `weond-domains`.
 3. Watch `wec logs shop --runtime` and `wec analytics shop` for a day.
 4. Only then the person removes the project on the old host.
-
-Details: https://weond.com/blog/migrating-from-vercel-to-weond

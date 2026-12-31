@@ -70,5 +70,3 @@ wec firewall set-outgoing -p my-app --only-listed true --rules '[{"host": "db.ex
 
 - While a rate limit, blocked countries, strict bots, own rules or crawler rules are on, every request goes to the origin and nothing is cached at the edge. Mention this, because the site gets slower for visitors far from Europe.
 - Ask the person before you change anything here. A wrong rule locks visitors out.
-
-Details: https://docs.weond.com/firewall.md

@@ -4,18 +4,14 @@
 
 Skills that teach AI agents to deploy and run projects on [Weond](https://weond.com). They cover the way from the first deployment to domains, releases, protection, monitoring and cost.
 
-They work with Claude Code, Cursor, Codex, Gemini CLI, Windsurf, Antigravity, GitHub Copilot, OpenCode and other agents that read `SKILL.md` files.
+The skills are plain `SKILL.md` files, so other agents can read them too: [docs.weond.com/ai-agents](https://docs.weond.com/ai-agents).
 
-## Install
+## What you need
 
-### In Claude Code, as a plugin
+- A [Weond](https://weond.com) account. Static sites are free.
+- The `wec` command line. You install it yourself, as described at [docs.weond.com/cli](https://docs.weond.com/cli), and sign in once with `wec connect`.
 
-The plugin holds all skills, twelve commands and three agents.
-
-```bash
-claude plugin marketplace add weondhq/skills
-claude plugin install weond@weond
-```
+The plugin holds twenty skills, eleven commands and three agents.
 
 | Command | What it does |
 | --- | --- |
@@ -28,7 +24,6 @@ claude plugin install weond@weond
 | `/weond:domain` | Connects a domain and helps with DNS |
 | `/weond:release` | Puts a build live, schedules it or moves traffic in steps |
 | `/weond:rollback` | Puts an earlier deployment back online |
-| `/weond:gate` | Gives the app on your computer a temporary HTTPS address |
 | `/weond:security` | Reviews the firewall, headers and access |
 | `/weond:usage` | Shows what was used this month and what is left |
 
@@ -39,22 +34,6 @@ claude plugin install weond@weond
 | `performance-reviewer` | Why a site is slow and what helps most |
 
 The agents read and report. They change nothing.
-
-### In any other agent, as skills
-
-All skills:
-
-```bash
-npx skills add weondhq/skills
-```
-
-One skill:
-
-```bash
-npx skills add weondhq/skills --skill weond-deploy
-```
-
-The skills use the `wec` command line. Install it as described at [docs.weond.com/cli](https://docs.weond.com/cli) and sign in once with `wec connect`.
 
 ## Skills
 
@@ -74,14 +53,12 @@ The skills use the `wec` command line. Install it as described at [docs.weond.co
 | `weond-firewall` | Block, limit and check visitors, and react to attacks |
 | `weond-live-config` | Change feature flags and small settings without a deployment |
 | `weond-draft-mode` | Show unpublished content of a CMS |
-| `weond-ogimage` | Draw social preview images |
-| `weond-analytics` | Measure visits, events and Core Web Vitals |
-| `weond-monitoring` | Read traffic and errors, set up alerts and webhooks |
+| `weond-analytics` | Read visits, events, funnels and Core Web Vitals |
+| `weond-monitoring` | Read traffic, errors and logs, and set up alerts |
 | `weond-costs` | Understand usage, credit and spending limits |
 | `weond-teams` | Invite people, choose roles and move projects |
 | `weond-migrate` | Move a project from Vercel, Netlify or another host |
 | `weond-local-dev` | Run a project on your computer with `wec dev` |
-| `weond-gate` | Give a local server a temporary HTTPS address |
 
 ## Examples
 
@@ -100,20 +77,21 @@ Ask in your own words. The agent picks the skill.
 | `wec: command not found` | Install it as described at [docs.weond.com/cli](https://docs.weond.com/cli) and open a new terminal |
 | "Sign in needed", exit code 3 | Run `wec connect` and approve it in the browser |
 | The agent answers without using Weond | Name Weond in your question, or start with a command such as `/weond:check` |
-| A command or option is unknown | Run `wec update` |
+| A command or option is unknown | Your `wec` is older than this plugin. Install the current version |
 | The agent sees another workspace | Run `wec workspaces list`, then `wec workspaces use <name>` |
 
 Questions go to support@weond.com, security problems to security@weond.com.
 
-## What it runs and what it sends
+## What it does and what it does not do
 
-The plugin contains only text for the agent. It has no hooks, no background process and no program of its own. The agent runs the `wec` command line that you installed, in your session, and `wec` talks to `api.weond.com`. Commands that delete, replace or publish something ask you first. Environment variables are listed by name, and their values are not printed.
+- **Text only.** The plugin holds Markdown files. It has no hooks, no scripts, no server and no program of its own.
+- **It installs nothing.** It downloads no code and adds no packages, plugins or servers.
+- **It is complete.** All instructions are in these files. It does not load instructions from a website.
+- **One service.** The agent runs the `wec` command line that you installed, in your session. `wec` sends the commands you asked for to `api.weond.com`, the service that runs your projects.
+- **Your keys stay with you.** Your sign-in belongs to `wec`, and the plugin never reads it. Secrets do not go through the chat: you paste them into your own terminal, or into the dashboard.
+- **You decide.** A deployment happens when you ask for one. The agent asks before it creates a project, replaces or deletes something, changes what visitors see, invites somebody or does anything that costs money.
 
 What Weond does with your data stands in the [privacy policy](https://weond.com/privacy).
-
-## Coming from weonc
-
-Since version 2.0 the command is called `wec`. Run `weonc update` once more: it installs `wec` and keeps you signed in. Then run `npx skills add weondhq/skills` again to replace the old skills.
 
 ## Links
 

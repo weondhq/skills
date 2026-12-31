@@ -34,4 +34,3 @@ wec dev --no-pull --command "npm run dev"
 | Emails do not go out | SMTP ports are closed. Use the HTTP API of the mail service |
 | Database does not answer | Its port is closed for outgoing connections, see `weond-services` |
 
-To show the local app to somebody else, use `weond-gate`.

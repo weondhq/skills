@@ -45,4 +45,6 @@ wec alerts create --name "Failed cron jobs" --metric cron_failed --channel email
 
 ## Calls that the app plans
 
-The app asks Weond to call one of its own paths later, up to a year ahead, with a body of up to 64 KB and an own id against duplicates. The person makes the key with `wec crons create-key -p my-app`. `wec crons calls -p my-app` lists what is waiting. The request is described at https://docs.weond.com/cron-jobs.md
+The app can ask Weond to call one of its own paths later, up to a year ahead, for example for a reminder in two hours. The call can carry a body of up to 64 KB and an own id, so that planning it twice does not create a second call.
+
+`wec crons calls -p my-app` lists what is waiting and `wec crons cancel-call <call-id> -p my-app` cancels one. The person makes the key for this under Cron Jobs in the dashboard.

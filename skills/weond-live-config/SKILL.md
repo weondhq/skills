@@ -18,7 +18,7 @@ wec deploy my-app --wait
 
 The deployment after `connect` gives the project the variable `LIVE_CONFIG`, an address with a read token in it. Read it on the server only. Never copy it into a variable that reaches the browser, such as `NEXT_PUBLIC_*`.
 
-The page https://docs.weond.com/live-config.md has a function to read a value in JavaScript. Always give each flag a default in the code for the case that the read fails.
+The app reads a value with a normal HTTP request on the server: the path `/item/<key>` below the address returns one value or 404, `/items` returns all. The `token` in the address goes into the `Authorization` header as a bearer token. Do not cache the answer, and give each flag a default in the code for the case that the read fails.
 
 ## Change values
 

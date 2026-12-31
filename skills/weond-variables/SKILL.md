@@ -44,5 +44,3 @@ wec env not-in-builds NPM_TOKEN -p my-app
 - **The build fails because of a secret key in public files:** the output contains a real key. Move it to the server side and replace the key at its provider.
 - **A key leaked:** the person creates a new one at the provider, saves it here, deploys, checks the app, then revokes the old one.
 - **A wrong value was saved:** `wec env history -p my-app` lists earlier values by fingerprint, and `wec env restore <entry-id> -p my-app` brings one back.
-
-Details: https://docs.weond.com/env-vars.md
